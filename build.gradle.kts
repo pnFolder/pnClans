@@ -7,7 +7,7 @@ plugins {
     id("xyz.jpenilla.run-paper") version "3.0.2"
 }
 
-version = "1.3.0-beta.9"
+version = "1.3.0-beta.10"
 
 val javaTarget = providers.gradleProperty("javaTarget").getOrElse("25")
     .also { require(it == "21" || it == "25") { "javaTarget must be 21 or 25" } }
@@ -26,7 +26,7 @@ repositories {
     maven("https://repo.codemc.io/repository/maven-snapshots/")
 }
 
-val pnLibraryVersion = "0.1.0-dev.6"
+val pnLibraryVersion = "0.1.0-dev.9"
 
 dependencies {
     testImplementation(kotlin("test-junit5"))
@@ -47,6 +47,9 @@ dependencies {
     implementation("io.github.pnfolder:pnlibrary-bootstrap-bukkit:$pnLibraryVersion")
     compileOnly("io.github.pnfolder:pnlibrary-api:$pnLibraryVersion")
     compileOnly("io.github.pnfolder:pnlibrary-bukkit-api:$pnLibraryVersion")
+    testImplementation("io.github.pnfolder:pnlibrary-api:$pnLibraryVersion")
+    testImplementation("io.github.pnfolder:pnlibrary-core:$pnLibraryVersion") { isTransitive = false }
+    testImplementation("org.jetbrains:annotations:24.1.0")
 
     implementation("com.github.retrooper:packetevents-spigot:2.13.1-SNAPSHOT")
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") {
