@@ -3,6 +3,40 @@
   "product": "pnclans",
   "releases": [
     {
+      "version": "1.3.0-beta.10",
+      "channel": "beta",
+      "description": "Переход на pnLibrary 0.1.0-dev.7 (API 3): нужна новая библиотека; плагин не будет обновляться на старой.",
+      "changelogUrl": "https://github.com/PnFolder/pnClans/blob/main/.pnlibrary/changelogs/1.3.0-beta.10.md",
+      "publishedAt": "2026-11-28T17:19:11Z",
+      "api": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "artifacts": [
+        {
+          "file": "pnClans-1.3.0-beta.10-paper-mc1.21.11-java21.jar",
+          "platform": "BUKKIT",
+          "java": {
+            "minimum": 21,
+            "maximum": 24
+          },
+          "url": "https://github.com/PnFolder/pnClans/releases/download/v1.3.0-beta.10/pnClans-1.3.0-beta.10-paper-mc1.21.11-java21.jar",
+          "sha256": "a65107956d56454ab035c2a79b69dbca94d018f2369ad0c43ae578f36f5d2148",
+          "size": 6596697
+        },
+        {
+          "file": "pnClans-1.3.0-beta.10-paper-mc1.21.11-java25.jar",
+          "platform": "BUKKIT",
+          "java": {
+            "minimum": 25
+          },
+          "url": "https://github.com/PnFolder/pnClans/releases/download/v1.3.0-beta.10/pnClans-1.3.0-beta.10-paper-mc1.21.11-java25.jar",
+          "sha256": "18fda92c3f004705be547695d62fd700dd7138e878747034951bfb47222c6398",
+          "size": 6596699
+        }
+      ]
+    },
+    {
       "version": "1.3.0-beta.8",
       "channel": "beta",
       "description": "Переход на pnLibrary 0.1.0-dev.6 (API 2): нужна новая библиотека.",
