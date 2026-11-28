@@ -31,6 +31,7 @@ class ClansModule(
         ModuleLibrary.of("org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3"),
         ModuleLibrary.of("it.krzeminski:snakeyaml-engine-kmp-jvm:3.0.3"),
         ModuleLibrary.of("com.squareup.okio:okio-jvm:3.9.1"),
+        ModuleLibrary.of("net.thauvin.erik.urlencoder:urlencoder-lib-jvm:1.6.0"),
     )
 
     override fun onEnable(context: ModuleContext) {

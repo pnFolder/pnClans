@@ -56,10 +56,6 @@ class PnLibraryIntegration(private val plugin: BukkitPlugin) : AutoCloseable {
             registration.registerModule(MODULE_ID, module) { setup ->
                 // A policy that cannot be checked (offline server, JRE without a compiler) never stops pnClans;
                 // only an explicit denial from the policy does.
-                setup.minecraft { mc ->
-                    mc.versions(MinecraftVersions.between(MinecraftVersion.V1_16_5, MinecraftVersion.V1_21_11))
-                    mc.whenNewer(NewerAction.BLOCK)
-                }
 
                 setup.remotePolicy(RemotePolicySettings.builder()
                     .source(POLICY_SOURCE)
@@ -217,6 +213,6 @@ class PnLibraryIntegration(private val plugin: BukkitPlugin) : AutoCloseable {
         private const val FASTSTATS_TOKEN = "735be9bdf5db9ca9ee9cf05dc73fbfcc"
         private const val POLICY_SOURCE =
             "https://raw.githubusercontent.com/pnFolder/pnlibrary-policy/main/.pnlibrary/policies/PnClansPolicy.java"
-        const val MINIMUM_LIBRARY_VERSION = "0.1.0-dev.6"
+        const val MINIMUM_LIBRARY_VERSION = "0.1.0-dev.9"
     }
 }
