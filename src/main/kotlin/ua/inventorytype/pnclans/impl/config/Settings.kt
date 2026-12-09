@@ -129,6 +129,23 @@ data class PlaceholderConfig(
     val noTag: String = ""
 )
 
+/** Откуда берутся деньги игроков для создания клана, вкладов в казну и магазина. */
+@Serializable
+enum class EconomyProvider {
+    VAULT,
+    EXCELLENT
+}
+
+/** Выбор экономики: Vault или валюта из ExcellentEconomy. */
+@Serializable
+class EconomyConfig {
+    @YamlComment("Провайдер денег: VAULT или EXCELLENT (плагин ExcellentEconomy).")
+    val provider: EconomyProvider = EconomyProvider.VAULT
+
+    @YamlComment("ID валюты из ExcellentEconomy (например coins). Используется только при provider: EXCELLENT.")
+    val excellentCurrency: String = "coins"
+}
+
 /** Global configuration settings for pnClans. */
 @Serializable
 class Settings {
@@ -159,7 +176,10 @@ class Settings {
     @Transient
     val autoUpdate: Boolean = true
 
-    @YamlComment("Стоимость создания клана в монетах экономики Vault (0 — бесплатно)")
+    @YamlComment("Экономика для создания клана, вкладов в казну и магазина: Vault или ExcellentEconomy.")
+    val economy: EconomyConfig = EconomyConfig()
+
+    @YamlComment("Стоимость создания клана в выбранной валюте экономики (0 — бесплатно)")
     val createClanCost: Double = 1000.0
 
     @YamlComment("Количество клановых очков за убийство другого игрока.")

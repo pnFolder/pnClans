@@ -77,10 +77,11 @@ class ClanServices(private val plugin: BukkitPlugin) {
 
     /** Creates every service; runs on each enable of the module, with the module's [integration]. */
     fun start(integration: PnLibraryIntegration) {
-        economyService = EconomyService()
-        economyConnected = economyService.setup()
         configService = ConfigService(plugin)
         ConfigReload.run(plugin, configService)
+        economyService = EconomyService { configService.settings.economy }
+        economyConnected = economyService.setup()
+        economyService.problem()?.let { ua.inventorytype.pnclans.impl.integration.Log.warning("[pnClans] Экономика (${economyService.describe()}): $it") }
         pnLibraryIntegration = integration
         ErrorReporter.init(plugin)
 

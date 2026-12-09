@@ -47,6 +47,7 @@ internal class ClanAdminCommandHandler(private val plugin: BukkitPlugin) {
                     sender.reply("&#FC3737✖ &fНе все данные удалось сохранить. Проверьте журнал сервера.")
                 }
             }
+            "economy" -> showEconomy(sender)
             "reload" -> reload(sender)
             else -> sender.reply("&#FC3737✖ &fНеизвестная админская операция. Используйте &e/clan admin help&f.")
         }
@@ -214,6 +215,21 @@ internal class ClanAdminCommandHandler(private val plugin: BukkitPlugin) {
         audit(sender, "stopped battle for ${clan.id} winner=${winner?.id ?: "score"}")
     }
 
+    private fun showEconomy(sender: CommandSender) {
+        val eco = plugin.services.economyService
+        sender.reply("&#FC7D37✦ &fЭкономика pnClans: &e${eco.describe()}")
+        val problem = eco.problem()
+        if (problem == null) sender.reply("&#5EFD7D✔ &fПодключена и работает.")
+        else sender.reply("&#FC3737✖ &f$problem")
+        val currencies = eco.excellentCurrencies()
+        if (currencies.isNotEmpty()) sender.reply("&#5EA9FD Валюты ExcellentEconomy: &f${currencies.joinToString()}")
+        (sender as? org.bukkit.entity.Player)?.let { player ->
+            eco.balance(player)?.let { sender.reply("&#5EA9FD Ваш баланс: &f${eco.format(it)}") }
+        }
+        sender.reply("&8Выбор в config.yml: economy.provider (VAULT | EXCELLENT), economy.excellentCurrency (например coins).")
+        sender.reply("&8Пример: provider: EXCELLENT, excellentCurrency: coins, затем /clan reload.")
+    }
+
     private fun reload(sender: CommandSender) {
         if (!plugin.services.clanBattleService.prepareReload()) {
             sender.reply("&#FC3737✖ &fНельзя перезагрузить pnClans во время активной битвы. Завершите её через &e/clan admin battle stop&f.")
@@ -232,6 +248,7 @@ internal class ClanAdminCommandHandler(private val plugin: BukkitPlugin) {
         clans.loadClans()
         plugin.services.clanBattleService.completeReload()
         sender.reply("&#5EFD7D✔ &fКонфигурации и данные pnClans перезагружены.")
+        plugin.services.economyService.problem()?.let { sender.reply("&#FFD700! &fЭкономика (${plugin.services.economyService.describe()}): $it") }
         if (storageChangePending) {
             sender.reply("&#FFD700! &fСмена хранилища на &e$requestedStorageType &fприменится только после полного перезапуска сервера.")
         }
@@ -273,6 +290,7 @@ internal class ClanAdminCommandHandler(private val plugin: BukkitPlugin) {
         sender.reply("&#5EA9FD/clan admin points <...> &8• &fистория, reset, rollback и anti-farm")
         sender.reply("&#5EA9FD/clan admin shop <...> &8• &fтовары, цены, категории, addhand")
         sender.reply("&#5EA9FD/clan admin member <...> &8• &fсостав, роли и передача лидерства")
+        sender.reply("&#5EA9FD/clan admin economy &8• &fкакая экономика и валюта подключены")
         sender.reply("&#5EA9FD/clan admin level set <clan> <1..5>")
         sender.reply("&#5EA9FD/clan admin quest reset <clan> <quest-id>")
         sender.reply("&#5EA9FD/clan admin battle stop <clan> [winner-clan]")
@@ -303,7 +321,7 @@ internal class ClanAdminCommandHandler(private val plugin: BukkitPlugin) {
 
     private companion object {
         const val ADMIN_PERMISSION = "pnclans.admin"
-        val ACTIONS = listOf("help", "info", "stats", "mmr", "bank", "points", "shop", "member", "level", "quest", "battle", "save", "reload")
+        val ACTIONS = listOf("help", "info", "stats", "mmr", "bank", "points", "shop", "member", "level", "quest", "battle", "save", "economy", "reload")
         val VALUE_OPERATIONS = listOf("add", "remove", "set")
     }
 }

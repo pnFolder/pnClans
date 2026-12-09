@@ -164,7 +164,7 @@ class PnLibraryIntegration(private val plugin: BukkitPlugin) : AutoCloseable {
             .ok("bStats", "project ID: $BSTATS_PROJECT_ID")
             .ok("Диагностика", "/pn debug pnClans")
 
-        if (economyConnected) box.ok("Vault", "экономика подключена")
+        if (economyConnected) box.ok("Экономика", "подключена")
         else box.warn("Vault", "провайдер экономики не найден")
         if (papiConnected) box.ok("PlaceholderAPI", "расширение зарегистрировано")
         else box.skip("PlaceholderAPI", "плагин не установлен")
