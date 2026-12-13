@@ -236,6 +236,12 @@ class TreasuryUX(clanService: ClanService) : BaseGui(clanService) {
             cfg.send(player, cfg.messages.general.invalidInput, mapOf("amount" to "0"))
             return
         }
+        val depositor = clan.getMember(player.uniqueId)
+        if (depositor == null || !clan.hasPermission(depositor, ClanPerms.Bank.DEPOSIT)) {
+            cfg.send(player, cfg.messages.treasury.noPermissionDeposit,
+                mapOf("role" to (depositor?.let { cfg.getRoleDisplayName(clan.getUserRole(it)) } ?: "")))
+            return
+        }
         val transaction = TreasuryTransaction(TreasuryTransactionType.DEPOSIT, player.name, amount, System.currentTimeMillis())
         val transactionEvent = ClanTreasuryTransactionPreEvent(clan, transaction, player)
         org.bukkit.Bukkit.getPluginManager().callEvent(transactionEvent)
@@ -289,6 +295,12 @@ class TreasuryUX(clanService: ClanService) : BaseGui(clanService) {
         val clan = service.getClanUser(player)
         if (clan == null || !amount.isFinite() || amount <= 0.0) {
             cfg.send(player, cfg.messages.general.invalidInput, mapOf("amount" to "0"))
+            return
+        }
+        val withdrawer = clan.getMember(player.uniqueId)
+        if (withdrawer == null || !clan.hasPermission(withdrawer, ClanPerms.Bank.WITHDRAW)) {
+            cfg.send(player, cfg.messages.treasury.noPermissionWithdraw,
+                mapOf("role" to (withdrawer?.let { cfg.getRoleDisplayName(clan.getUserRole(it)) } ?: "")))
             return
         }
         val transaction = TreasuryTransaction(TreasuryTransactionType.WITHDRAW, player.name, amount, System.currentTimeMillis())
