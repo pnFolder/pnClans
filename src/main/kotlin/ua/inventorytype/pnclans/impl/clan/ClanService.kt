@@ -282,6 +282,9 @@ class ClanService(
         Bukkit.getPluginManager().callEvent(disbandEvent)
         if (disbandEvent.isCancelled) return "§c[pnClans] Распуск клана был отменён событием."
 
+        var refundedTo: Player? = null
+        var refundedAmount = 0.0
+
         // 2. Safety check for treasury bank balance
         if (clan.bankBalance > 0.0) {
             if (settings.disbandRequireEmptyBank) {
@@ -295,18 +298,28 @@ class ClanService(
                 if (leader == null || !economy.depositPlayer(leader, refundAmount)) {
                     return "§c[pnClans] Ошибка: не удалось вернуть средства из казны лидеру. Клан не был распущен."
                 }
+                refundedTo = leader
+                refundedAmount = refundAmount
                 leader.sendMessage("§a[pnClans] Средства из казны (§e${refundAmount.toBigDecimal().stripTrailingZeros().toPlainString()} ⛁§a) переведены на ваш баланс!")
             }
         }
 
         plugin.services.clanBattleService.prepareClanRemoval(clan)
 
+        // Если удалить не вышло, клан вернётся после рестарта вместе с казной: деньги нельзя выдать дважды.
+        if (!storage.deleteClan(clan)) {
+            val payer = refundedTo
+            if (payer != null && refundedAmount > 0.0 && !economy.withdraw(payer, refundedAmount)) {
+                Log.error("[pnClans] Роспуск «${clan.name}» не удался, а вернуть возврат казны $refundedAmount у ${payer.name} не вышло.")
+            }
+            return "§c[pnClans] Ошибка: не удалось удалить данные клана из хранилища. Клан не распущен."
+        }
+
         val memberUuids = clan.users.map { it.uuid }
         memberUuids.forEach(playtimeTracker::clearSession)
         memberUuids.forEach { _uuidToClan.remove(it) }
         _clans.remove(clan)
         invalidateClanChest(clan.id)
-        storage.deleteClan(clan)
         notifyClanDisbanded(memberUuids)
 
         memberUuids.forEach { uuid ->

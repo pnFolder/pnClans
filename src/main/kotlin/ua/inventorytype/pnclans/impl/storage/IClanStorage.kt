@@ -26,8 +26,9 @@ interface IClanStorage {
      * Permanently deletes a clan and its virtual chest data from storage.
      *
      * @param clan The clan instance to delete.
+     * @return true, если клан и его хранилище реально удалены.
      */
-    fun deleteClan(clan: Clan)
+    fun deleteClan(clan: Clan): Boolean
 
     /**
      * Saves the array of item stacks stored in a clan's virtual chest.

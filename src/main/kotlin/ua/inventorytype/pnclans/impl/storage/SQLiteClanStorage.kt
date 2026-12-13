@@ -284,18 +284,20 @@ class SQLiteClanStorage(private val plugin: BukkitPlugin) : IClanStorage {
         return loaded
     }
 
-    override fun deleteClan(clan: Clan) {
-        runCatching {
+    override fun deleteClan(clan: Clan): Boolean {
+        return runCatching {
             val conn = getConnection()
-            conn.prepareStatement("DELETE FROM clans WHERE id = ?").use { pstmt ->
-                pstmt.setString(1, clan.id)
-                pstmt.executeUpdate()
-            }
             conn.prepareStatement("DELETE FROM chests WHERE clan_id = ?").use { pstmt ->
                 pstmt.setString(1, clan.id)
                 pstmt.executeUpdate()
             }
-        }
+            conn.prepareStatement("DELETE FROM clans WHERE id = ?").use { pstmt ->
+                pstmt.setString(1, clan.id)
+                pstmt.executeUpdate()
+            }
+        }.onFailure { error ->
+            Log.error("[pnClans] Не удалось удалить клан «${clan.name}» из SQLite: ${error.message}")
+        }.isSuccess
     }
 
     override fun saveChest(clanId: String, items: Array<ItemStack?>) {

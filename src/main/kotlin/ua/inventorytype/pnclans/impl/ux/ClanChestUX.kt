@@ -239,6 +239,8 @@ class ClanChestUX(
     private fun scheduleStatsUpdate(player: Player?) {
         if (player == null) return
         clanService.plugin.services.pnLibraryIntegration.tasks.later(1L, Runnable {
+            // Сохраняем сразу после правки: падение сервера при открытом сундуке не должно давать дюп или потерю.
+            saveChestContents()
             val statsSlot = clanService.plugin.services.configService.menus.chestMenu.items["stats"]?.slot ?: return@Runnable
             inventory.viewers.filterIsInstance<Player>().forEach { viewer ->
                 if (viewer.isOnline && viewer.openInventory.topInventory.holder == this) {
@@ -284,7 +286,9 @@ class ClanChestUX(
         }
         if (e.rawSlots.any { it in controlSlots || it in unlockedSlotsCount until MAX_STORAGE_SLOTS }) {
             e.isCancelled = true
+            return
         }
+        scheduleStatsUpdate(player)
     }
 
     private fun canAccess(player: Player): Boolean {

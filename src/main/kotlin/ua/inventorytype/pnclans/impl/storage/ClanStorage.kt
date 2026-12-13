@@ -302,11 +302,12 @@ class ClanStorage(private val plugin: BukkitPlugin) : IClanStorage {
         return loaded
     }
 
-    override fun deleteClan(clan: Clan) {
+    override fun deleteClan(clan: Clan): Boolean {
         val file = File(storageDir, "${clan.id}.json")
-        if (file.exists()) file.delete()
         val chestFile = File(chestDir, "${clan.id}.dat")
-        if (chestFile.exists()) chestFile.delete()
+        val clanDeleted = !file.exists() || file.delete()
+        val chestDeleted = !chestFile.exists() || chestFile.delete()
+        return clanDeleted && chestDeleted
     }
 
     override fun saveChest(clanId: String, items: Array<ItemStack?>) {
