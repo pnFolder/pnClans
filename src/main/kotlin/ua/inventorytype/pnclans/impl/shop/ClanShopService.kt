@@ -20,6 +20,7 @@ import ua.inventorytype.pnclans.api.ConsoleCommandAction
 import ua.inventorytype.pnclans.api.GiveItemAction
 import ua.inventorytype.pnclans.api.ItemRewardAction
 import ua.inventorytype.pnclans.api.clan.Clan
+import ua.inventorytype.pnclans.api.permission.ClanPerms
 import ua.inventorytype.pnclans.api.event.ClanShopPurchaseEvent
 import ua.inventorytype.pnclans.api.event.ClanShopPurchasePreEvent
 import ua.inventorytype.pnclans.api.shop.ClanShopCurrency
@@ -119,6 +120,13 @@ internal class ClanShopService(private val plugin: BukkitPlugin) {
         val currency = payment.currency
         if (!payment.permission.isNullOrBlank() && !player.hasPermission(payment.permission)) {
             return ClanShopPurchaseResult.Rejected(ClanShopPurchaseRejection.NO_PERMISSION)
+        }
+        // Общие очки клана тратит только тот, кому роль это разрешает; личные деньги — на совести игрока.
+        if (currency == ClanShopCurrency.CLAN_POINTS) {
+            val member = clan.getMember(player.uniqueId)
+            if (member == null || !clan.hasPermission(member, ClanPerms.Action.SHOP_PURCHASE)) {
+                return ClanShopPurchaseResult.Rejected(ClanShopPurchaseRejection.NO_PERMISSION)
+            }
         }
         if (!meetsRequirements(clan, product)) {
             return ClanShopPurchaseResult.Rejected(ClanShopPurchaseRejection.REQUIREMENTS_NOT_MET)

@@ -38,7 +38,8 @@ enum class ClanRole(
             ClanPerms.Bank.SEE,
             ClanPerms.Action.OPEN_CHEST,
             ClanPerms.Homes.DELETE_OWN,
-            ClanPerms.Members.INVITE
+            ClanPerms.Members.INVITE,
+            ClanPerms.Action.SHOP_PURCHASE
         )
     ),
 
@@ -58,6 +59,7 @@ enum class ClanRole(
             ClanPerms.Action.OPEN_CHEST,
             ClanPerms.Action.UPGRADE_LEVEL,
             ClanPerms.Action.START_BATTLE,
+            ClanPerms.Action.SHOP_PURCHASE,
             ClanPerms.Settings.TOGGLE_CHAT
         )
     ),

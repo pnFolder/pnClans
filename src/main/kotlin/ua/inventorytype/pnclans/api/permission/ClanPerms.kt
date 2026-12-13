@@ -131,6 +131,13 @@ object ClanPerms {
             "Организация клановых битв",
             "Позволяет отправлять, принимать и отклонять вызовы на клановые битвы.",
             Material.CROSSBOW
+        ),
+
+        /** Allows spending shared clan points in the clan shop. */
+        SHOP_PURCHASE(
+            "Покупки в магазине клана",
+            "Позволяет тратить общие очки клана в магазине. Личные деньги игрока этим правом не ограничиваются.",
+            Material.EMERALD_BLOCK
         );
     }
 
